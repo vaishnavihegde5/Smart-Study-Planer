@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Study Planner</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+
     <style>
         /* BASE & FULL-SCREEN LAYOUT (Responsive) */
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,7 +17,7 @@
         }
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f4f7f6; 
+            background-color: #f4f7f6;
             color: #333;
             line-height: 1.6;
             padding: 10px; /* Reduced padding for mobile/tablet */
@@ -40,7 +40,7 @@
         /* General Styling */
         h2 { font-size: 1.5em; color: #388E3C; margin-bottom: 15px; }
         .card { padding: 15px; border-radius: 10px; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); margin-bottom: 20px; }
-        
+
         /* Buttons */
         .control-btn { background-color: #4CAF50; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 0.9em; transition: background-color 0.3s, transform 0.1s; margin: 5px 0; }
         .control-btn:hover { background-color: #43A047; transform: translateY(-1px); }
@@ -52,7 +52,7 @@
         .tools-toggle-container { margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 10px; display: flex; flex-wrap: wrap;}
         .tool-content { display: none; padding: 20px; margin-top: 15px; border-radius: 10px; background: #e8f5e9; }
         .tool-content.active { display: flex; flex-wrap: wrap; gap: 20px; }
-        
+
         .timer-display { font-size: 3em; font-weight: 700; margin: 15px 0; color: #2E7D32; }
 
         /* Drag and Drop Organizer */
@@ -116,7 +116,7 @@
         body.theme-calm .planner-container { background: #ffffff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
         body.theme-calm h1, body.theme-calm h2 { color: #00bcd4; }
         body.theme-calm .progress-bar { background: #00bcd4; }
-        
+
         body.theme-focus { background-color: #fff3e0; }
         body.theme-focus .planner-container { background: #ffffff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
         body.theme-focus h1, body.theme-focus h2 { color: #ff9800; }
@@ -135,6 +135,57 @@
             .sticky-notes-grid { flex-direction: column; }
             .sticky-note, .flash-note { min-width: 100%; height: 150px; }
         }
+
+        html, body { height:auto; min-height:100%; }
+        /* Keep the original sections and controls, with clearer mood colors. */
+        body { --accent:#287735; --wash:#e3f1df; --page:#e7eee3; background:var(--page); }
+        body.theme-calm { --accent:#006a9d; --wash:#d4edf9; --page:#bedce9; background:var(--page); }
+        body.theme-focus { --accent:#9b420c; --wash:#ffe2bd; --page:#edc69d; background:var(--page); }
+        body h1, body h2, body .timer-display { color:var(--accent)!important; }
+        body .tool-content { background:var(--wash); }
+        body .control-btn, body .progress-bar { background-color:var(--accent); }
+        body .organizer-column { border-top-color:var(--accent); }
+        body .tool-toggle-btn { background:var(--wash); color:var(--accent); padding:10px 16px; border:1px solid var(--accent); border-radius:7px; cursor:pointer; }
+        body .tool-toggle-btn.active { background:var(--accent); color:white; }
+        .top-controls { flex-wrap:wrap; margin-left:auto; }
+        .sound-menu { position:relative; z-index:5; }
+        .sound-menu summary { cursor:pointer; padding:7px 12px; border:1px solid var(--accent); border-radius:6px; color:var(--accent); }
+        .sound-menu > div { position:absolute; right:0; top:100%; width:260px; padding:18px; background:white; border:1px solid var(--accent); border-radius:9px; box-shadow:0 8px 25px #0002; }
+        .sound-menu h2 { font-size:1.1em; }
+        .sound-menu label { display:block; margin:10px 0; text-align:left; }
+        .sound-menu select { padding:5px; max-width:100%; }
+        #pomodoro-content { align-items:center; justify-content:center; }
+        #pomodoro-content h2 { width:100%; margin-bottom:0; }
+        .timer-dial { position:relative; width:180px; height:180px; display:grid; place-items:center; flex-shrink:0; }
+        .timer-dial svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+        .timer-dial circle { fill:none; stroke-width:4; }
+        .ring-track { stroke:#0002; }
+        #timer-ring { stroke:var(--accent); stroke-dasharray:100; stroke-dashoffset:0; stroke-linecap:round; transition:stroke-dashoffset .3s linear; }
+        #timer-status { width:100%; }
+        .motivation-section { margin-top:20px; padding:24px; background:var(--wash); border-left:5px solid var(--accent); }
+        #quote-display { color:#303030!important; font-size:1.15em; line-height:1.7; }
+        #quote-source { display:block; color:var(--accent); font-size:.85em; margin:12px 0; }
+        #sticky-notes-grid { gap:24px; padding:12px 6px; }
+        .sticky-note {
+            flex:0 1 220px; min-width:0; width:220px; height:220px;
+            padding:25px 14px 14px; border-radius:0 0 14px 0;
+            background:linear-gradient(#00000008 0 12%,transparent 19%),#fff09d;
+            box-shadow:2px 7px 9px -4px #3e341957; transform:rotate(-1deg);
+        }
+        .sticky-note:nth-child(3n+2) { background-color:#ffcfbc; transform:rotate(1deg); }
+        .sticky-note:nth-child(3n) { background-color:#d5ecba; }
+        .sticky-note:before { content:""; position:absolute; width:70px; height:20px; top:-8px; left:calc(50% - 35px); background:#e3d6b9b8; transform:rotate(-4deg); pointer-events:none; }
+        .sticky-note textarea { background:transparent; border:0; color:#403526; font:italic 18px/1.45 Georgia,serif; resize:none; height:100%; width:100%; }
+        @media(max-width:600px) {
+            .top-controls { margin-left:0; }
+            .sound-menu > div { right:0; width:min(260px,80vw); }
+            #goal-form { flex-wrap:wrap; }
+            #goal-form input { min-width:0; max-width:100%; }
+            #sticky-notes-grid { align-items:center; }
+            .sticky-note { flex-basis:auto; min-width:0; width:min(250px,100%); height:220px; }
+            #pomodoro-content { flex-direction:column; }
+        }
+
     </style>
 </head>
 <body class="theme-calm">
@@ -147,9 +198,9 @@
 
         <div class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <div>
-                <h2><i class="fas fa-tools"></i> Study Tools & Priority</h2>
+                <h2><i class="fas fa-tools"></i> Study Tools &amp; Priority</h2>
             </div>
-            <div style="display: flex; gap: 10px; align-items: center;">
+            <div style="display: flex; gap: 10px; align-items: center;" class="top-controls">
                 <label for="theme-select" style="font-weight: 600;">Theme:</label>
                 <select id="theme-select" class="control-btn" style="width: auto; padding: 5px 10px;">
                     <option value="calm">Calm 🌊</option>
@@ -157,44 +208,34 @@
                     <option value="default">Default 🌱</option>
                 </select>
                 <button id="priority-btn" class="control-btn" style="background-color: #F44336;"><i class="fas fa-exclamation-triangle"></i> Prioritize!</button>
-            </div>
-        </div>
-
-        <div class="tools-toggle-container">
-            <button id="pomodoro-toggle" class="tool-toggle-btn active"><i class="fas fa-clock"></i> Pomodoro</button>
-            <button id="music-toggle" class="tool-toggle-btn"><i class="fas fa-music"></i> Calming Music</button>
-            <button id="quotes-toggle" class="tool-toggle-btn"><i class="fas fa-quote-left"></i> Motivation</button>
-            <button id="notes-toggle" class="tool-toggle-btn"><i class="fas fa-sticky-note"></i> Notes</button>
-            <button id="techniques-toggle" class="tool-toggle-btn"><i class="fas fa-book-reader"></i> Techniques</button>
-        </div>
-
-        <div id="pomodoro-content" class="tool-content active" style="text-align: center; flex: 1;">
-            <h2>Pomodoro Timer</h2>
-            <div class="timer-display" id="timer-display">25:00</div>
-            <div class="timer-controls">
-                <button id="start-btn" class="control-btn"><i class="fas fa-play"></i> Start</button>
-                <button id="pause-btn" class="control-btn" disabled><i class="fas fa-pause"></i> Pause</button>
-                <button id="reset-btn" class="control-btn"><i class="fas fa-redo"></i> Reset</button>
-            </div>
-            <p class="timer-status" id="timer-status" style="color: #4CAF50;">Focus time!</p>
-        </div>
-
-        <div id="music-content" class="tool-content" style="flex: 1;">
-            <div style="flex: 1; text-align: center;">
+            <details id="music-content" class="sound-menu">
+            <summary>♫ Sounds</summary><div style="flex: 1; text-align: center;">
                 <h2>Calming Music</h2>
                 <label>Sound <select id="sound-type"><option value="chords">Ambient chords</option><option value="rain">Soft rain</option><option value="waves">Ocean swell</option><option value="brown">Brown noise</option><option value="bells">Wind chimes</option></select></label>
                 <label>Volume <input id="volume" type="range" min="0" max="1" step=".01" value=".3"></label>
                 <button id="music-play-btn" class="control-btn" style="background-color: #2196F3;"><i class="fas fa-play"></i> Play Music</button>
                 <p class="music-status" id="audio-status" role="status"></p>
             </div>
+        </details>
+
         </div>
-        
-        <div id="quotes-content" class="tool-content" style="flex: 1;">
-            <div style="flex: 1; text-align: center;">
-                <h2>Study Motivation</h2>
-                <p id="quote-display" style="font-style: italic; color: #e65100; margin-bottom: 15px;">Loading an inspiring quote...</p>
-                <button id="new-quote-btn" class="control-btn quote-btn"><i class="fas fa-sync-alt"></i> New Quote</button>
+        </div>
+
+        <div class="tools-toggle-container">
+            <button id="pomodoro-toggle" class="tool-toggle-btn active"><i class="fas fa-clock"></i> Pomodoro</button>
+            <button id="notes-toggle" class="tool-toggle-btn"><i class="fas fa-sticky-note"></i> Notes</button>
+            <button id="techniques-toggle" class="tool-toggle-btn"><i class="fas fa-book-reader"></i> Techniques</button>
+        </div>
+
+        <div id="pomodoro-content" class="tool-content active" style="text-align: center; flex: 1;">
+            <h2>Pomodoro Timer</h2>
+            <div class="timer-dial"><svg viewbox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="46"></circle><circle id="timer-ring" cx="50" cy="50" r="46" pathlength="100"></circle></svg><div class="timer-display" id="timer-display">25:00</div>
+            </div><div class="timer-controls">
+                <button id="start-btn" class="control-btn"><i class="fas fa-play"></i> Start</button>
+                <button id="pause-btn" class="control-btn" disabled><i class="fas fa-pause"></i> Pause</button>
+                <button id="reset-btn" class="control-btn"><i class="fas fa-redo"></i> Reset</button>
             </div>
+            <p class="timer-status" id="timer-status" style="color: #4CAF50;">Focus time!</p>
         </div>
 
         <div id="notes-content" class="tool-content" style="flex-direction: column;">
@@ -211,6 +252,14 @@
             </div>
         </div>
 
+        <section id="quotes-content" class="card motivation-section">
+            <div style="flex: 1; text-align: center;">
+                <h2>Study Motivation</h2>
+                <p id="quote-display" style="font-style: italic; color: #e65100; margin-bottom: 15px;">Loading an inspiring quote...</p>
+                <a id="quote-source" target="_blank" rel="noopener">Read original source</a><button id="new-quote-btn" class="control-btn quote-btn"><i class="fas fa-sync-alt"></i> New Quote</button>
+            </div>
+        </section>
+
         <div id="techniques-content" class="tool-content" style="flex-direction: column;">
             <h2><i class="fas fa-book-reader"></i> Recommended Study Techniques</h2>
             <div id="technique-display" style="background: #fff; padding: 15px; border-radius: 8px;">
@@ -226,7 +275,7 @@
         </div>
 
         <section class="card">
-            <h2><i class="fas fa-trophy"></i> Goals & Progress</h2>
+            <h2><i class="fas fa-trophy"></i> Goals &amp; Progress</h2>
             <form id="goal-form" style="display: flex; gap: 10px; margin-bottom: 15px;">
                 <input type="text" id="goal-text-input" placeholder="e.g., Complete Chapter 5" style="flex-grow: 1; padding: 8px;" required>
                 <input type="number" id="goal-target-input" placeholder="Target hours/pages" style="width: 150px; padding: 8px;" min="1" required>
@@ -253,7 +302,7 @@
         <section class="organizer-management-section">
             <h2><i class="fas fa-calendar-alt"></i> Drag-and-Drop Task Organizer</h2>
             <p style="margin-bottom: 15px; color: #666;">Drag tasks into columns to schedule or categorize (Deadlines, To Do, Focus, Done).</p>
-            
+
             <div class="organizer-container">
                 <div id="column-todo" class="organizer-column" data-status="To Do">
                     <h3><i class="fas fa-clipboard-list"></i> To Do / Inbox</h3>
@@ -269,9 +318,9 @@
                 </div>
             </div>
         </section>
-        
+
         <footer>
-            <p>&copy; 2024 Advanced Study Hub. Happy Studying! 🚀</p>
+            <p>© 2024 Advanced Study Hub. Happy Studying! 🚀</p>
         </footer>
     </div>
 
@@ -300,7 +349,7 @@
             // Techniques
             const techniqueSelect = document.getElementById('technique-select');
             const techniqueInfo = document.getElementById('technique-info');
-            
+
             // --- Local Storage Data Structures ---
             let tasks = JSON.parse(localStorage.getItem('studyTasks_v3')) || [];
             let goals = JSON.parse(localStorage.getItem('studyGoals')) || [];
@@ -317,7 +366,7 @@
                 const secs = seconds % 60;
                 return `${minutes < 10 ? '0' : ''}${minutes}:${secs < 10 ? '0' : ''}${secs}`;
             };
-            
+
             // --- 0. Core Initialization & Daily Affirmations ---
             const affirmations = [
                 "Your focus today creates a brighter tomorrow. You've got this! 💪",
@@ -328,7 +377,7 @@
             const loadDailyAffirmation = () => {
                 const today = new Date().toDateString();
                 let storedAffirmation = JSON.parse(localStorage.getItem('dailyAffirmation')) || {};
-                
+
                 if (storedAffirmation.date !== today) {
                     const randomIndex = Math.floor(Math.random() * affirmations.length);
                     storedAffirmation = { date: today, text: affirmations[randomIndex] };
@@ -346,7 +395,7 @@
                     const headerHtml = originalH3 ? originalH3.innerHTML : '';
                     col.innerHTML = `<h3>${headerHtml}</h3>`;
                 });
-                
+
                 // Sort tasks: High priority first, then by date
                 const sortedTasks = tasks.sort((a, b) => {
                     const priorityOrder = { 'High': 3, 'Medium': 2, 'Low': 1 };
@@ -375,7 +424,7 @@
                             <span></span>
                             <span class="task-date">Due: ${task.date || 'N/A'} | Priority: ${task.priority}</span>
                         `;
-                        
+
                         taskItem.firstElementChild.textContent = task.text;
                         // Apply styling based on status and column color
                         if (task.status === 'Done') {
@@ -385,7 +434,7 @@
                         } else {
                             taskItem.style.borderLeftColor = priorityColor;
                         }
-                        
+
                         column.appendChild(taskItem);
                     }
                 });
@@ -399,7 +448,7 @@
                     text: text,
                     date: date,
                     priority: priority,
-                    status: 'To Do' 
+                    status: 'To Do'
                 };
                 tasks.push(newTask);
                 saveTasks();
@@ -422,7 +471,7 @@
             const attachDragListeners = () => {
                 document.querySelectorAll('.drag-task-item').forEach(item => {
                     item.addEventListener('dragstart', (e) => {
-                        e.dataTransfer.setData('text/plain', item.dataset.id); 
+                        e.dataTransfer.setData('text/plain', item.dataset.id);
                         setTimeout(() => item.classList.add('dragging'), 0);
                     });
 
@@ -437,10 +486,10 @@
                     column.addEventListener('drop', (e) => {
                         e.preventDefault();
                         column.classList.remove('drag-over');
-                        
+
                         const taskId = e.dataTransfer.getData('text/plain');
                         const newStatus = column.dataset.status;
-                        
+
                         const taskIndex = tasks.findIndex(t => String(t.id) === taskId);
                         if (taskIndex !== -1) {
                             tasks[taskIndex].status = newStatus;
@@ -450,7 +499,7 @@
                     });
                 });
             };
-            
+
             // --- 2. Goal Setting and Progress Tracking ---
             const renderGoals = () => {
                 goalsList.innerHTML = '';
@@ -463,10 +512,10 @@
                     const goalDiv = document.createElement('div');
                     goalDiv.classList.add('card');
                     goalDiv.style.borderLeft = `5px solid #4CAF50`;
-                    
+
                     const progress = goal.progress > goal.target ? goal.target : goal.progress;
                     const percent = goal.target > 0 ? Math.min(100, (progress / goal.target) * 100).toFixed(0) : 0;
-                    
+
                     goalDiv.innerHTML = `
                         <h4 style="margin-bottom: 5px;"></h4>
                         <p style="font-size: 0.9em; color: #666;">Progress: ${goal.progress} / ${goal.target} units</p>
@@ -484,7 +533,7 @@
                     goalDiv.firstElementChild.textContent = goal.text;
                     goalsList.appendChild(goalDiv);
                 });
-                
+
                 document.querySelectorAll('.add-progress-btn').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const goalId = e.currentTarget.dataset.id;
@@ -534,8 +583,8 @@
                 actionsDiv.style.position = 'absolute';
                 actionsDiv.style.top = '5px';
                 actionsDiv.style.right = '5px';
-                actionsDiv.innerHTML = `<button class="delete-note-btn" title="Delete Note"><i class="fas fa-trash"></i></button>`;
-                
+                actionsDiv.innerHTML = `<button class="delete-note-btn" title="Delete Note" aria-label="Delete note"><span aria-hidden="true">×</span></button>`;
+
                 const textarea = document.createElement('textarea');
                 textarea.value = note.content;
                 textarea.placeholder = isFlash ? "Key Concept/Definition (e.g., Active Recall: Testing yourself on material)" : "Write a quick memo...";
@@ -616,13 +665,13 @@
                 if (highPriorityTasks.length > 0) {
                     // Check if a high priority task is complex (long text) or needs deep focus
                     const isComplex = highPriorityTasks.some(t => t.text.split(' ').length > 8);
-                    rec = isComplex 
+                    rec = isComplex
                         ? `**URGENT HIGH PRIORITY!** Focus on "${highPriorityTasks[0].text}". We recommend the **Pomodoro Technique** and **Active Recall** to maximize deep work.`
                         : `**HIGH PRIORITY!** We recommend the **Spaced Repetition** technique for review or the **Feynman Technique** to solidify understanding.`;
                     techniqueSelect.value = isComplex ? 'pomodoro' : 'feynman';
                     techniqueInfo.textContent = techniqueData[techniqueSelect.value];
                 }
-                
+
                 alert(`Priority Recommendation: ${rec.replace(/\*\*/g, '')}`);
             });
 
@@ -631,7 +680,7 @@
             toolToggleButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     const targetId = button.id.replace('-toggle', '-content');
-                    
+
                     toolToggleButtons.forEach(btn => btn.classList.remove('active'));
                     toolContents.forEach(content => content.classList.remove('active'));
 
@@ -642,27 +691,30 @@
 
 
             // --- 6. Pomodoro Timer Logic (Reuse from previous version) ---
-            const studyTime = 25 * 60; 
-            const breakTime = 5 * 60;  
+            const studyTime = 25 * 60;
+            const breakTime = 5 * 60;
             let timeRemaining = studyTime;
             let isPaused = true;
             let interval;
+            let deadline;
             let isStudyMode = true;
 
             const updateTimerDisplay = () => {
                 document.getElementById('timer-display').textContent = formatTime(timeRemaining);
+                const fraction = timeRemaining / (isStudyMode ? studyTime : breakTime);
+                document.getElementById('timer-ring').style.strokeDashoffset = 100 * (1 - fraction);
                 document.title = `${formatTime(timeRemaining)} - ${isStudyMode ? 'Focus' : 'Break'} | Planner`;
             };
 
             const runTimer = () => {
                 if (isPaused || timeRemaining <= 0) { clearInterval(interval); return; }
-                timeRemaining--;
+                timeRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
                 updateTimerDisplay();
 
                 if (timeRemaining <= 0) {
                     clearInterval(interval);
 
-                    
+
                     if (isStudyMode) {
                         alert("Time for a break! Take 5 minutes. ☕");
                         timeRemaining = breakTime;
@@ -685,6 +737,7 @@
             const startTimer = () => {
                 if (!isPaused) return;
                 isPaused = false;
+                deadline = Date.now() + timeRemaining * 1000;
                 document.getElementById('start-btn').disabled = true;
                 document.getElementById('pause-btn').disabled = false;
                 interval = setInterval(runTimer, 1000);
@@ -693,6 +746,8 @@
 
             const pauseTimer = () => {
                 if (isPaused) return;
+                timeRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+                updateTimerDisplay();
                 isPaused = true;
                 document.getElementById('start-btn').disabled = false;
                 document.getElementById('pause-btn').disabled = true;
@@ -865,6 +920,7 @@ function displayRandomQuote() {
   const [source, text] = quotations[lastQuote];
   const [author, title] = quoteSources[source];
   $("quote-display").textContent = "“" + text + "” — " + author + ", " + title;
+  $("quote-source").href = "https://www.gutenberg.org/ebooks/" + source;
 }
 $("new-quote-btn").onclick = displayRandomQuote;
 let audio = null;
