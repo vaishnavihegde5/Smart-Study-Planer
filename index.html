@@ -186,19 +186,114 @@
             #pomodoro-content { flex-direction:column; }
         }
 
-    </style>
+
+        /* A shared palette keeps every surface legible in all three modes. */
+        body {
+            --page:#edf0e5; --surface:#fffef9; --ink:#24362c; --muted:#657366;
+            --accent:#326749; --wash:#e0ead7; --line:#d7dfd0;
+            color:var(--ink); background:var(--page); padding:28px 4%;
+            font-family:'Poppins',system-ui,sans-serif;
+        }
+        body.theme-calm { --page:#dceef6; --surface:#f5fbff; --ink:#173b54; --muted:#4c7186; --accent:#16688a; --wash:#cbe7f3; --line:#b8d6e4; }
+        body.theme-focus { color-scheme:dark; --page:#141923; --surface:#202734; --ink:#f2e9d7; --muted:#b5bdce; --accent:#f0c574; --wash:#30394a; --line:#414b5b; }
+        body[class] .planner-container { max-width:1280px; padding:0; min-height:100vh; background:transparent; box-shadow:none; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:22px; }
+        .planner-container > * { grid-column:1 / -1; min-width:0; }
+        .planner-container > header { text-align:left; margin:4px 0 6px; }
+        .workspace-label { font-size:11px; letter-spacing:.2em; font-weight:700; color:var(--muted); margin-bottom:10px; }
+        body header h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(38px,5vw,64px); letter-spacing:-.04em; margin:0 0 10px; color:var(--ink)!important; }
+        .title-dot { color:var(--accent); }
+        #daily-affirmation { color:var(--muted); font-size:14px; }
+        body h2 { font-size:22px; letter-spacing:-.02em; color:var(--ink)!important; }
+        body h3 { color:var(--ink); }
+        body .card, body .tool-content, .organizer-management-section { background:var(--surface); border:1px solid var(--line); box-shadow:none; border-radius:18px; padding:24px; margin:0!important; }
+        .toolbar-title { font-size:16px; margin:0; }
+        .tools-toggle-container { margin:0; padding:0; border:0; display:flex; gap:8px; }
+        body .tool-toggle-btn { margin:0; padding:10px 20px; background:transparent; border:1px solid var(--line); border-radius:30px; color:var(--muted); }
+        body .tool-toggle-btn.active { background:var(--accent); color:var(--surface); border-color:var(--accent); }
+        #pomodoro-content, #techniques-content { grid-column:1; grid-row:4; min-height:350px; }
+        #notes-content { grid-column:1 / -1; grid-row:4; }
+        .planner-container:has(#notes-content.active) #quotes-content { grid-column:1 / -1; grid-row:5; }
+        #quotes-content { grid-column:2; grid-row:4; display:flex; align-items:center; background:var(--wash); border:0; }
+        #quotes-content h2 { color:var(--muted)!important; font-size:13px; text-transform:uppercase; letter-spacing:.12em; }
+        #quote-display { font:italic 24px/1.45 Georgia,serif; color:var(--ink)!important; }
+        #quote-source { color:var(--muted); }
+        #pomodoro-content.active { display:grid; grid-template-columns:1fr; justify-items:center; gap:10px; }
+        #pomodoro-content h2 { font-size:16px; color:var(--muted)!important; }
+        .timer-dial { width:200px; height:200px; }
+        body .timer-display { font:52px/1 Georgia,serif; color:var(--ink)!important; font-variant-numeric:tabular-nums; }
+        .ring-track { stroke:var(--line); }
+        #timer-ring { stroke-width:4; }
+        #timer-status { color:var(--muted)!important; font-size:13px; }
+        button, input, select, textarea { font:inherit; }
+        body .control-btn { appearance:none; color-scheme:light; padding:9px 15px; border-radius:8px; background:var(--accent)!important; color:var(--surface); margin:0; font-weight:600; }
+        body .control-btn:disabled { opacity:.4; cursor:not-allowed; }
+        button:focus-visible, textarea:focus-visible, select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+        input,select { background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px!important; min-width:0; }
+        #task-form { display:flex; flex-wrap:wrap; gap:10px; }
+        #task-input { flex:1; min-width:180px; }
+        #goal-form { flex-wrap:wrap; }
+        #goal-text-input { min-width:150px; }
+        body .organizer-column { background:var(--wash); border:0; border-radius:12px; min-height:200px; padding:16px; }
+        body .organizer-column h3 { font-size:15px; color:var(--ink); }
+        body .drag-task-item { background:var(--surface); color:var(--ink); padding:14px; box-shadow:none; }
+        body .task-date { color:var(--muted); }
+        .organizer-management-section > p { color:var(--muted)!important; font-size:13px; }
+        #technique-display, .sound-menu > div { background:var(--surface)!important; }
+        .sound-menu { z-index:20; }
+        .sound-menu summary { color:var(--ink); border-color:var(--line); }
+        .note-hint { color:var(--muted); font-size:13px; margin:6px 0 16px; }
+        #sticky-notes-grid {
+            position:relative; display:block; width:100%; min-height:280px;
+            padding:0; overflow:visible; border-radius:12px;
+            background:radial-gradient(var(--line) 1px,transparent 1px) 0 0 / 18px 18px;
+        }
+        #sticky-notes-grid .sticky-note {
+            position:absolute; width:220px; max-width:100%; min-width:0; height:220px; margin:0;
+            padding:40px 16px 15px; border-radius:2px 2px 18px 2px;
+            background:linear-gradient(#0000000b 0 30px,transparent 40px),#fff09d;
+            box-shadow:2px 9px 12px -6px #0007; transform:rotate(-1deg);
+        }
+        #sticky-notes-grid .sticky-note:nth-child(3n+2) { background-color:#ffc9b7; transform:rotate(1deg); }
+        #sticky-notes-grid .sticky-note:nth-child(3n) { background-color:#cde9ba; }
+        #sticky-notes-grid .sticky-note:before { display:none; }
+        #sticky-notes-grid .sticky-note.moving { z-index:10; transform:rotate(0deg); box-shadow:4px 14px 20px -5px #0005; }
+        .note-handle { position:absolute; top:0; left:0; width:calc(100% - 30px); height:32px; text-align:left; padding:4px 12px; border:0; background:transparent; color:#65562e; font-size:12px; cursor:grab; touch-action:none; }
+        .note-handle:active { cursor:grabbing; }
+        .sticky-note textarea { color:#403526; background:transparent; font:italic 19px/1.45 Georgia,serif; }
+        .note-actions { z-index:1; }
+        .note-actions button { font-size:20px; color:#51472d; }
+        body .flash-note { color:#203b55; background:#dceaf7; }
+        #flash-notes-grid { flex-wrap:wrap; overflow:visible; }
+        footer { color:var(--muted); font-size:12px; padding:6px 0; }
+        @media(max-width:800px) {
+            body { padding:18px 4%; }
+            body .planner-container { display:flex; gap:16px; flex-direction:column; }
+            body .card,body .tool-content,.organizer-management-section { padding:20px; }
+            .top-controls { margin-top:12px; }
+            #quotes-content { min-height:210px; }
+        }
+        @media(max-width:450px) {
+            .tools-toggle-container { gap:5px; }
+            body .tool-toggle-btn { padding:9px 12px; }
+            .top-controls { gap:7px!important; }
+            #sticky-notes-grid .sticky-note { width:210px; }
+            .sound-menu > div { right:0; max-width:75vw; }
+        }
+
+    body.theme-focus #goals-list p, body.theme-focus .goal-card p { color:var(--muted)!important; }
+        </style>
 </head>
 <body class="theme-calm">
 
     <div class="planner-container">
-        <header>
-            <h1><i class="fas fa-brain"></i> Advanced Study Hub</h1>
+        <header><p class="workspace-label">SMART STUDY PLANNER</p>
+            <h1><i class="fas fa-brain"></i> Study workspace<span class="title-dot">.</span></h1>
             <p id="daily-affirmation">Loading daily affirmation...</p>
         </header>
 
         <div class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <div>
-                <h2><i class="fas fa-tools"></i> Study Tools &amp; Priority</h2>
+                <h2 class="toolbar-title">Make room for focus</h2>
             </div>
             <div style="display: flex; gap: 10px; align-items: center;" class="top-controls">
                 <label for="theme-select" style="font-weight: 600;">Theme:</label>
@@ -229,7 +324,7 @@
 
         <div id="pomodoro-content" class="tool-content active" style="text-align: center; flex: 1;">
             <h2>Pomodoro Timer</h2>
-            <div class="timer-dial"><svg viewbox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="46"></circle><circle id="timer-ring" cx="50" cy="50" r="46" pathlength="100"></circle></svg><div class="timer-display" id="timer-display">25:00</div>
+            <div class="timer-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="46"></circle><circle id="timer-ring" cx="50" cy="50" r="46" pathLength="100"></circle></svg><div class="timer-display" id="timer-display">25:00</div>
             </div><div class="timer-controls">
                 <button id="start-btn" class="control-btn"><i class="fas fa-play"></i> Start</button>
                 <button id="pause-btn" class="control-btn" disabled><i class="fas fa-pause"></i> Pause</button>
@@ -241,7 +336,7 @@
         <div id="notes-content" class="tool-content" style="flex-direction: column;">
             <h2><i class="fas fa-sticky-note"></i> Quick Notes</h2>
             <div style="margin-bottom: 20px;">
-                <h3>Sticky Notes (Quick Memos)</h3>
+                <h3>Sticky notes</h3><p class="note-hint">Drag a note by its top edge. Use arrow keys on the handle to move it.</p>
                 <div id="sticky-notes-grid" class="sticky-notes-grid"></div>
                 <button id="add-sticky-btn" class="control-btn add-sticky-btn"><i class="fas fa-plus"></i> Add Sticky Note</button>
             </div>
@@ -613,10 +708,86 @@
                     }
                 });
 
+                if (!isFlash) {
+                    const handle = document.createElement('button');
+                    handle.type = 'button';
+                    handle.className = 'note-handle';
+                    handle.textContent = '⠿ Move note';
+                    handle.setAttribute('aria-label', 'Move sticky note. Drag or use arrow keys.');
+                    let origin;
+                    handle.addEventListener('pointerdown', e => {
+                        if (e.button !== 0) return;
+                        e.preventDefault();
+                        handle.focus();
+                        const rect = noteDiv.getBoundingClientRect();
+                        origin = {x:e.clientX, y:e.clientY, left:noteDiv.offsetLeft, top:noteDiv.offsetTop};
+                        handle.setPointerCapture(e.pointerId);
+                        noteDiv.classList.add('moving');
+                    });
+                    handle.addEventListener('pointermove', e => {
+                        if (!origin) return;
+                        const width = stickyNotesGrid.clientWidth - noteDiv.offsetWidth;
+                        const left = Math.max(0, Math.min(width, origin.left + e.clientX - origin.x));
+                        note.x = width > 0 ? left / width : 0;
+                        note.y = Math.max(0, Math.min(5000, origin.top + e.clientY - origin.y));
+                        positionNote(noteDiv, note);
+                        sizeNoteBoard();
+                    });
+                    const finish = () => {
+                        if (!origin) return;
+                        origin = null;
+                        noteDiv.classList.remove('moving');
+                        saveStickyNotes();
+                    };
+                    handle.addEventListener('pointerup', finish);
+                    handle.addEventListener('pointercancel', finish);
+                    handle.addEventListener('lostpointercapture', finish);
+                    handle.addEventListener('keydown', e => {
+                        const shifts = {ArrowLeft:[-20,0], ArrowRight:[20,0], ArrowUp:[0,-20], ArrowDown:[0,20]};
+                        if (!shifts[e.key]) return;
+                        e.preventDefault();
+                        const width = stickyNotesGrid.clientWidth - noteDiv.offsetWidth;
+                        const [dx,dy] = shifts[e.key];
+                        note.x = width > 0 ? Math.max(0,Math.min(1,(noteDiv.offsetLeft + dx)/width)) : 0;
+                        note.y = Math.max(0,Math.min(5000,noteDiv.offsetTop+dy));
+                        positionNote(noteDiv,note);
+                        sizeNoteBoard();
+                        saveStickyNotes();
+                    });
+                    noteDiv.appendChild(handle);
+                }
                 noteDiv.appendChild(actionsDiv);
                 noteDiv.appendChild(textarea);
                 return noteDiv;
             };
+
+            function positionNote(card, note) {
+                const width = Math.max(0, stickyNotesGrid.clientWidth - card.offsetWidth);
+                card.style.left = Math.round(Math.max(0,Math.min(1,note.x || 0))*width) + 'px';
+                card.style.top = Math.max(12,note.y || 12) + 'px';
+            }
+            function sizeNoteBoard() {
+                let bottom = 280;
+                stickyNotesGrid.querySelectorAll('.sticky-note').forEach(card => {
+                    bottom = Math.max(bottom,card.offsetTop + card.offsetHeight + 28);
+                });
+                stickyNotesGrid.style.height = bottom + 'px';
+            }
+            function layoutNotes() {
+                if (!stickyNotesGrid.clientWidth) return;
+                const cards = stickyNotesGrid.querySelectorAll('.sticky-note');
+                const columns = Math.max(1,Math.floor(stickyNotesGrid.clientWidth / 244));
+                cards.forEach((card,i) => {
+                    const note = stickyNotes[i];
+                    if (!Number.isFinite(note.x)) {
+                        note.x = columns > 1 ? (i % columns)/(columns-1) : 0;
+                        note.y = 12 + Math.floor(i/columns)*250;
+                    }
+                    positionNote(card,note);
+                });
+                sizeNoteBoard();
+            }
+            new ResizeObserver(layoutNotes).observe(stickyNotesGrid);
 
             const renderNotes = () => {
                 stickyNotesGrid.innerHTML = '';
@@ -624,12 +795,13 @@
 
                 if (stickyNotes.length === 0) { stickyNotesGrid.innerHTML = '<p style="color: #777;">No sticky notes yet.</p>'; }
                 stickyNotes.forEach(note => stickyNotesGrid.appendChild(createNoteElement(note, false)));
+                requestAnimationFrame(layoutNotes);
 
                 if (flashNotes.length === 0) { flashNotesGrid.innerHTML = '<p style="color: #777;">No flash notes. Use this for key concepts!</p>'; }
                 flashNotes.forEach(note => flashNotesGrid.appendChild(createNoteElement(note, true)));
             };
 
-            addStickyBtn.addEventListener('click', () => { stickyNotes.push({ id: Date.now(), content: '' }); saveStickyNotes(); renderNotes(); });
+            addStickyBtn.addEventListener('click', () => { stickyNotes.push({ id: Date.now(), content: '', x: (stickyNotes.length % 3) / 2, y: 12 + stickyNotes.length * 35 }); saveStickyNotes(); renderNotes(); });
             addFlashBtn.addEventListener('click', () => { flashNotes.push({ id: Date.now(), content: '' }); saveFlashNotes(); renderNotes(); });
 
 
