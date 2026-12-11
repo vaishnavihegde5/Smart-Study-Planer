@@ -13,7 +13,11 @@ Smart Study Planner is a single-page study dashboard. It keeps study data in bro
 - Local browser persistence
 
 ## Architecture and workflow
-User actions -> in-page JavaScript state -> localStorage -> rendered dashboard.
+```text
+┌────────┐ → ┌────────────┐ → ┌────────────┐ → ┌───────────┐
+│ Student│   │ JavaScript │   │ localStorage│   │ Dashboard │
+└────────┘   └────────────┘   └────────────┘   └───────────┘
+```
 
 No ML model or server API is included.
 
